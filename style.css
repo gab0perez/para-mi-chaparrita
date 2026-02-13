@@ -1,0 +1,168 @@
+:root {
+    --pink-light: #ffccd5;
+    --pink-medium: #ff758f;
+    --pink-dark: #c9184a;
+    --red-heart: #e01e37;
+    --text-color: #590d22;
+}
+
+body {
+    margin: 0;
+    font-family: 'Dancing Script', cursive; /* Aplica la fuente cursiva a todo el cuerpo */
+    background: #fff0f3; /* Fondo base muy suave */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Para que los corazones no generen scroll */
+    color: var(--text-color);
+    position: relative;
+}
+
+.cursive-text {
+    font-family: 'Dancing Script', cursive;
+}
+
+/* Fondo de Corazones Flotantes y Latiendo */
+.heart-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0; /* Para que quede detrás de la tarjeta de invitación */
+}
+
+.heart {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: var(--pink-medium);
+    transform: rotate(-45deg);
+    animation: float 10s infinite ease-in-out, beat 1.5s infinite alternate;
+    opacity: 0.7;
+    border-radius: 50% 50% 0 0;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: var(--pink-medium);
+    border-radius: 50%;
+}
+
+.heart::before {
+    left: -15px;
+}
+
+.heart::after {
+    top: -15px;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(-45deg) scale(0.5); opacity: 0; }
+    50% { transform: translateY(50vh) rotate(-45deg) scale(1); opacity: 1; }
+    100% { transform: translateY(-20vh) rotate(-45deg) scale(0.8); opacity: 0; }
+}
+
+@keyframes beat {
+    0% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.1); }
+    100% { transform: rotate(-45deg) scale(1); }
+}
+
+
+/* Tarjeta de Invitación */
+.invitation-card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px 50px;
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(var(--red-heart), 0.3);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    z-index: 1; /* Asegura que esté por encima de los corazones */
+    animation: fadeInScale 1s ease-out forwards;
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    color: var(--red-heart);
+}
+
+.question {
+    font-size: 2.2rem;
+    margin-top: 0;
+    margin-bottom: 40px;
+    color: var(--pink-dark);
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    position: relative; /* Contenedor para el botón "No" escurridizo */
+    height: 60px; /* Espacio para que el botón "No" se mueva */
+    align-items: center;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Dancing Script', cursive; /* También aplica la fuente a los botones */
+    font-weight: 700;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+#btn-yes {
+    background-color: var(--red-heart);
+    color: white;
+    box-shadow: 0 5px 15px rgba(var(--red-heart), 0.4);
+}
+
+#btn-no {
+    background-color: #adb5bd;
+    color: white;
+    position: absolute;
+    transition: all 0.3s ease-out; /* Animación suave al moverse */
+}
+
+/* Mensaje de éxito */
+.hidden {
+    display: none;
+}
+
+#success-message {
+    margin-top: 40px;
+    animation: fadeIn 1.5s ease-out forwards;
+}
+
+#success-message h2 {
+    font-size: 2.8rem;
+    color: var(--red-heart);
+    margin-bottom: 10px;
+}
+
+#success-message p {
+    font-size: 1.6rem;
+    color: var(--pink-dark);
+}
